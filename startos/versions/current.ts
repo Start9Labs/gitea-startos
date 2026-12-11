@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '28.4.0:1',
+  version: '28.4.0:2',
   releaseNotes: {
     en_US:
-      'Backups leave out Gitea’s search indexes and server logs. Copies made by earlier backups stay on the backup target.',
+      'Backups now remove the copies of Gitea’s search indexes and server logs that earlier backups left on the backup target.',
     es_ES:
-      'Las copias de seguridad no incluyen los índices de búsqueda ni los registros del servidor de Gitea. Las copias hechas por copias de seguridad anteriores permanecen en el destino.',
+      'Las copias de seguridad ahora eliminan las copias de los índices de búsqueda y los registros del servidor de Gitea que dejaron en el destino las copias de seguridad anteriores.',
     de_DE:
-      'Sicherungen enthalten die Suchindizes und Serverprotokolle von Gitea nicht. Von früheren Sicherungen angelegte Kopien bleiben auf dem Sicherungsziel.',
+      'Sicherungen entfernen jetzt die Kopien der Suchindizes und Serverprotokolle von Gitea, die frühere Sicherungen auf dem Sicherungsziel hinterlassen haben.',
     pl_PL:
-      'Kopie zapasowe nie obejmują indeksów wyszukiwania ani dzienników serwera Gitea. Kopie utworzone przez wcześniejsze kopie zapasowe pozostają w miejscu docelowym.',
+      'Kopie zapasowe usuwają teraz kopie indeksów wyszukiwania i dzienników serwera Gitea pozostawione w miejscu docelowym przez wcześniejsze kopie zapasowe.',
     fr_FR:
-      'Les sauvegardes n’incluent pas les index de recherche ni les journaux du serveur Gitea. Les copies faites par les sauvegardes précédentes restent sur la destination.',
+      'Les sauvegardes suppriment désormais les copies des index de recherche et des journaux du serveur Gitea laissées sur la destination par les sauvegardes précédentes.',
   },
   migrations: {
     down: IMPOSSIBLE,

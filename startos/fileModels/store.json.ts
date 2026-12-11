@@ -6,7 +6,7 @@ export const maxRunRetentionDays = 100000
 
 // Keys are Gitea env vars; every one is always passed, since Gitea persists them into app.ini.
 const configShape = z.looseObject({
-  GITEA__repository__DEFAULT_BRANCH: z.string().catch('main'),
+  GITEA__repository__DEFAULT_BRANCH: z.string().min(1).catch('main'),
   GITEA__repository__DEFAULT_PRIVATE: z
     .enum(['last', 'private', 'public'])
     .catch('last'),
@@ -28,14 +28,14 @@ const configShape = z.looseObject({
     .min(0)
     .max(maxRunRetentionDays)
     .catch(400),
-  GITEA__migrations__ALLOWED_HOST_LIST: z.string().nullable().catch(null),
+  GITEA__migrations__ALLOWED_HOST_LIST: z.string().min(1).nullable().catch(null),
 })
 
 export const configDefaults = configShape.parse({})
 
 export const signingShape = z.looseObject({
   enabled: z.boolean().catch(false),
-  name: z.string().catch('Gitea'),
+  name: z.string().min(1).catch('Gitea'),
   email: z.string().catch(''),
   merges: z
     .enum(['always', 'approved', 'basesigned', 'commitssigned'])
@@ -47,7 +47,15 @@ const shape = z.looseObject({
   GITEA__server__ROOT_URL: z.string().catch(''),
   GITEA__security__SECRET_KEY: z.string(),
   GITEA__service__DISABLE_REGISTRATION: z.boolean().catch(true),
-  smtp: smtpShape,
+  smtp: smtpShape.transform((smtp) => {
+    if (smtp.selection === 'system' && smtp.value.customFrom === '')
+      smtp.value.customFrom = null
+    if (smtp.selection === 'custom') {
+      const credentials = smtp.value.provider.value
+      if (credentials.password === '') credentials.password = null
+    }
+    return smtp
+  }),
   config: configShape.catch(() => configShape.parse({})),
   signing: signingShape.catch(() => signingShape.parse({})),
   signingKey: z

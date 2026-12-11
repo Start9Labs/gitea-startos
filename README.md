@@ -222,7 +222,7 @@ It probes Gitea's own health endpoint through the service bridge using `curl --f
 
 ## Backups and Restore
 
-The `main` volume is copied without a dump step. The search indexes (`gitea/indexers/`) and server logs (`gitea/log/`) are left out of backups and restores; copies made by earlier backups stay on a reused backup target. Gitea rebuilds a missing issue index from the database on start.
+The `main` volume is copied without a dump step. The search indexes (`gitea/indexers/`) and server logs (`gitea/log/`) are left out of backups and restores, and a backup removes any copies an earlier backup left on the target. Gitea rebuilds a missing issue index from the database on start.
 
 - **Included:** every repository and its LFS objects, the database with accounts and settings, and `store.json` with the secret key, root URL, SMTP settings, Configure settings, and signing settings. The signing keyring travels with the volume, so a restored server signs with the same key.
 - **Upgrades:** Gitea migrates its SQLite database on first start, including repairs to legacy team permissions. Package downgrades across this schema upgrade are blocked; recovery to an older release requires a pre-update backup.

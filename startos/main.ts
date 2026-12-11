@@ -150,20 +150,23 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ready: {
         display: i18n('Web Interface'),
         gracePeriod: 120000,
-        fn: async () => {
+        fn: async (signal) => {
           const starting = i18n(
             'Gitea is still starting. If this persists, please check the logs.',
           )
           if (!healthUrl)
             return { result: 'starting' as const, message: starting }
-          const { exitCode } = await subcontainer.exec([
-            'curl',
-            '--fail',
-            '--silent',
-            '--max-time',
-            '5',
-            `${healthUrl}/api/healthz`,
-          ])
+          const { exitCode } = await subcontainer.exec(
+            [
+              'curl',
+              '--fail',
+              '--silent',
+              '--max-time',
+              '5',
+              `${healthUrl}/api/healthz`,
+            ],
+            { abort: signal },
+          )
           return exitCode === 0
             ? { result: 'success' as const, message: i18n('Gitea is ready') }
             : { result: 'failure' as const, message: starting }

@@ -71,10 +71,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   // Gitea's `main` host carries both interfaces, so one subscription resolves
   // everything we need off it: the ssh external port (for SSH_PORT) and our own
-  // http bridge URL for the in-box health check. The bridge URL replaces the
-  // retired `gitea.startos` DNS name so the check no longer rides the Tor/DNS
-  // layer; returning just these two values keeps `main` from re-running on
-  // unrelated host churn.
+  // http bridge URL for the in-box health check. Returning just these two
+  // values keeps `main` from re-running on unrelated host churn.
   const { sshPort, healthUrl } = await sdk.host
     .getOwn(effects, mainHostId, (host) => {
       if (!host) return { sshPort: null, healthUrl: undefined }
@@ -89,8 +87,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
               .hostnames?.[0]?.port ?? null)
           : null,
         healthUrl: http
-          ? http.addressInfo
-              .filter({ kind: 'bridge', predicate: (h) => !h.ssl })
+          ? http.addressInfo.bridge
+              .filter({ kind: 'domain', predicate: (h) => !h.ssl })
               .format('urlstring')[0]
           : undefined,
       }

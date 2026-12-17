@@ -28,7 +28,11 @@ const configShape = z.looseObject({
     .min(0)
     .max(maxRunRetentionDays)
     .catch(400),
-  GITEA__migrations__ALLOWED_HOST_LIST: z.string().min(1).nullable().catch(null),
+  GITEA__migrations__ALLOWED_HOST_LIST: z
+    .string()
+    .min(1)
+    .nullable()
+    .catch(null),
 })
 
 export const configDefaults = configShape.parse({})

@@ -174,7 +174,7 @@ Run retention deletes completed runs by creation date, including their jobs, log
 
 The host list accepts comma-separated upstream host rules. Imports and mirrors to private addresses require an IP/CIDR allowance, such as `192.168.1.10:443`; a hostname alone does not authorize the private IP it resolves to. Prefer a narrow IP and port over `private:*`, which grants every permitted importer access to the private network. An empty value uses Gitea's default policy (including its compatibility handling of legacy migration settings). Gitea reports rejected rules in its startup logs.
 
-Gitea deprecates `ALLOWED_HOST_LIST` in favour of rules in an `[egress]` section, so it logs a deprecation error at startup whenever this field is set; the rules still apply. Do not add an `[egress]` section to `app.ini` while the field is set: Gitea refuses to start with both.
+Gitea still reads `ALLOWED_HOST_LIST` and logs a deprecation error when the list is nonempty. Gitea refuses to start if a nonempty list is combined with `[egress] MODE` or an `[egress.*]` section in `app.ini`. Setting only `[egress] PRERESOLVE` does not conflict.
 
 - **What it changes:** `config` in `store.json`, passed to Gitea as `GITEA__<section>__<KEY>` on the next start.
 - **Cost:** seconds, then a restart.

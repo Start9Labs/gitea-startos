@@ -12,9 +12,10 @@ export const current = VersionInfo.of({
 
 **Breaking changes**
 
-- Access tokens in URLs (\`?token=\` or \`?access_token=\`) are ignored. Send them in the \`Authorization\` header instead.
+- Access tokens in URLs (\`?token=\` or \`?access_token=\`) are ignored by default. Send them in the \`Authorization\` header instead.
 - \`pull_request\` workflows run on a test merge with the target branch, and \`pull_request_target\` workflows always run from the default branch. Expressions in \`uses\` are rejected.
 - Repositories with the Code unit disabled can no longer be cloned.
+- Imports and pull mirrors no longer support local paths or \`file://\` URLs. To keep a pull mirror syncing, change its address to an HTTPS or SSH URL in the repository settings.
 - Teams sharing a name within an organization are renamed, keeping the oldest one's name.
 - New repositories delete a pull request's branch after merging by default.
 - The API lists only open pull requests unless you pass a \`state\`.
@@ -37,9 +38,10 @@ Full release notes: https://github.com/go-gitea/gitea/releases/tag/v29.0.0`,
 
 **Cambios incompatibles**
 
-- Se ignoran los tokens de acceso en las URL (\`?token=\` o \`?access_token=\`). Envíalos en la cabecera \`Authorization\`.
+- De forma predeterminada, se ignoran los tokens de acceso en las URL (\`?token=\` o \`?access_token=\`). Envíalos en la cabecera \`Authorization\`.
 - Los flujos de trabajo \`pull_request\` se ejecutan sobre una fusión de prueba con la rama de destino, y los \`pull_request_target\` siempre desde la rama predeterminada. Se rechazan las expresiones en \`uses\`.
 - Ya no se pueden clonar los repositorios con la unidad de código desactivada.
+- Las importaciones y los espejos de pull ya no admiten rutas locales ni URL \`file://\`. Para que un espejo de pull siga sincronizándose, cambia su dirección a una URL HTTPS o SSH en los ajustes del repositorio.
 - Los equipos con el mismo nombre dentro de una organización se renombran; el más antiguo conserva el suyo.
 - Los repositorios nuevos eliminan por defecto la rama de un pull request tras fusionarlo.
 - La API solo lista los pull requests abiertos si no se indica \`state\`.
@@ -62,9 +64,10 @@ Notas de la versión completas: https://github.com/go-gitea/gitea/releases/tag/v
 
 **Inkompatible Änderungen**
 
-- Zugriffstoken in URLs (\`?token=\` oder \`?access_token=\`) werden ignoriert. Sende sie stattdessen im \`Authorization\`-Header.
+- Zugriffstoken in URLs (\`?token=\` oder \`?access_token=\`) werden standardmäßig ignoriert. Sende sie stattdessen im \`Authorization\`-Header.
 - \`pull_request\`-Workflows laufen auf einem Test-Merge mit dem Zielbranch, \`pull_request_target\`-Workflows immer vom Standardbranch. Ausdrücke in \`uses\` werden abgelehnt.
 - Repositories mit deaktivierter Code-Einheit können nicht mehr geklont werden.
+- Importe und Pull-Spiegel unterstützen keine lokalen Pfade oder \`file://\`-URLs mehr. Damit ein Pull-Spiegel weiter synchronisiert wird, ändere seine Adresse in den Repository-Einstellungen auf eine HTTPS- oder SSH-URL.
 - Teams mit gleichem Namen innerhalb einer Organisation werden umbenannt; das älteste behält seinen Namen.
 - Neue Repositories löschen den Branch eines Pull Requests nach dem Merge standardmäßig.
 - Die API listet ohne Angabe von \`state\` nur offene Pull Requests auf.
@@ -87,9 +90,10 @@ Vollständige Versionshinweise: https://github.com/go-gitea/gitea/releases/tag/v
 
 **Zmiany niezgodne wstecz**
 
-- Tokeny dostępu w adresach URL (\`?token=\` lub \`?access_token=\`) są ignorowane. Wysyłaj je w nagłówku \`Authorization\`.
+- Tokeny dostępu w adresach URL (\`?token=\` lub \`?access_token=\`) są domyślnie ignorowane. Wysyłaj je w nagłówku \`Authorization\`.
 - Przepływy pracy \`pull_request\` działają na próbnym scaleniu z gałęzią docelową, a \`pull_request_target\` zawsze z gałęzi domyślnej. Wyrażenia w \`uses\` są odrzucane.
 - Nie można już klonować repozytoriów z wyłączoną sekcją kodu.
+- Importy i kopie lustrzane typu pull nie obsługują już ścieżek lokalnych ani adresów \`file://\`. Aby kopia nadal się synchronizowała, zmień jej adres na URL HTTPS lub SSH w ustawieniach repozytorium.
 - Zespoły o tej samej nazwie w jednej organizacji otrzymują nowe nazwy; najstarszy zachowuje swoją.
 - Nowe repozytoria domyślnie usuwają gałąź pull requesta po scaleniu.
 - API zwraca tylko otwarte pull requesty, jeśli nie podano \`state\`.
@@ -112,9 +116,10 @@ Pełne informacje o wydaniu: https://github.com/go-gitea/gitea/releases/tag/v29.
 
 **Changements incompatibles**
 
-- Les jetons d’accès dans les URL (\`?token=\` ou \`?access_token=\`) sont ignorés. Envoyez-les dans l’en-tête \`Authorization\`.
+- Les jetons d’accès dans les URL (\`?token=\` ou \`?access_token=\`) sont ignorés par défaut. Envoyez-les dans l’en-tête \`Authorization\`.
 - Les workflows \`pull_request\` s’exécutent sur une fusion de test avec la branche cible, et les workflows \`pull_request_target\` toujours depuis la branche par défaut. Les expressions dans \`uses\` sont refusées.
 - Les dépôts dont l’unité Code est désactivée ne peuvent plus être clonés.
+- Les imports et les miroirs pull ne prennent plus en charge les chemins locaux ni les URL \`file://\`. Pour qu’un miroir pull continue à se synchroniser, remplacez son adresse par une URL HTTPS ou SSH dans les paramètres du dépôt.
 - Les équipes portant le même nom dans une organisation sont renommées ; la plus ancienne garde le sien.
 - Les nouveaux dépôts suppriment par défaut la branche d’une pull request après la fusion.
 - L’API ne liste que les pull requests ouvertes si \`state\` n’est pas indiqué.
